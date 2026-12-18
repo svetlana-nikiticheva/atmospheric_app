@@ -1,0 +1,444 @@
+/* Цветовая палитра фона */
+:root {
+  --indigo-top: #101536;
+  --indigo-mid: #1c2354;
+  --indigo-bottom: #282a6b;
+  --outer-bg: #090c1f;
+}
+
+/* Базовый сброс отступов */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Центрирование макета на странице */
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--outer-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #f4f6ff;
+}
+
+/* Рамка экрана с градиентом вечернего индиго */
+.app-frame {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  height: 812px;
+  border-radius: 40px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--indigo-top) 0%,
+    var(--indigo-mid) 56%,
+    var(--indigo-bottom) 100%
+  );
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Звездное небо через точечные градиенты */
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 56px 92px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 152px 58px, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(2px 2px at 292px 124px, rgba(255, 243, 212, 0.72), transparent),
+    radial-gradient(1.5px 1.5px at 88px 240px, rgba(255, 255, 255, 0.48), transparent),
+    radial-gradient(1px 1px at 312px 268px, rgba(255, 255, 255, 0.38), transparent),
+    radial-gradient(1.5px 1.5px at 204px 172px, rgba(255, 255, 255, 0.45), transparent);
+  pointer-events: none;
+}
+
+/* Теплое рассеянное зарево внизу экрана */
+.sun-atmosphere {
+  position: absolute;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 191, 108, 0.24) 0%,
+    rgba(124, 120, 238, 0.09) 50%,
+    transparent 72%
+  );
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* Контейнер светлячков в зоне нижнего ореола */
+.fireflies {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 220px;
+  z-index: 12;
+  pointer-events: none;
+}
+
+/* Базовый вид одного светлячка */
+.firefly {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff4cc;
+  box-shadow: 0 0 8px 2px rgba(255, 206, 115, 0.75);
+  opacity: 0;
+}
+
+/* Индивидуальные стартовые точки, размеры и скорости */
+.firefly:nth-child(1) {
+  width: 3px;
+  height: 3px;
+  left: 28%;
+  bottom: 65px;
+  animation: orbitLeft 11s ease-in-out infinite;
+}
+
+.firefly:nth-child(2) {
+  width: 4px;
+  height: 4px;
+  left: 68%;
+  bottom: 72px;
+  animation: orbitRight 13s ease-in-out infinite 2s;
+}
+
+.firefly:nth-child(3) {
+  width: 2.5px;
+  height: 2.5px;
+  left: 48%;
+  bottom: 95px;
+  animation: orbitFigureEight 15s ease-in-out infinite 1s;
+}
+
+.firefly:nth-child(4) {
+  width: 3.5px;
+  height: 3.5px;
+  left: 20%;
+  bottom: 45px;
+  animation: orbitRight 14s ease-in-out infinite 4s;
+}
+
+.firefly:nth-child(5) {
+  width: 2.5px;
+  height: 2.5px;
+  left: 76%;
+  bottom: 50px;
+  animation: orbitLeft 12s ease-in-out infinite 3s;
+}
+
+.firefly:nth-child(6) {
+  width: 1.5px;
+  height: 1.6px;
+  left: 56%;
+  bottom: 90px;
+  animation: orbitLeft 15s ease-in-out infinite 5s;
+}
+
+.firefly:nth-child(7) {
+  width: 1.1px;
+  height: 1px;
+  left: 37%;
+  bottom: 57px;
+  animation: orbitLeft 16s ease-in-out infinite 6s;
+}
+
+/* Эллиптическая орбита против часовой стрелки */
+@keyframes orbitLeft {
+  0%, 100% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0.15;
+  }
+  25% {
+    transform: translate(-24px, -18px) scale(1.1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(0, -34px) scale(0.95);
+    opacity: 0.55;
+  }
+  75% {
+    transform: translate(24px, -16px) scale(1.15);
+    opacity: 0.9;
+  }
+}
+
+/* Эллиптическая орбита по часовой стрелке */
+@keyframes orbitRight {
+  0%, 100% {
+    transform: translate(0, 0) scale(0.85);
+    opacity: 0.2;
+  }
+  25% {
+    transform: translate(26px, -14px) scale(1.15);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(4px, -32px) scale(0.9);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translate(-22px, -18px) scale(1.1);
+    opacity: 0.85;
+  }
+}
+
+/* Мягкая горизонтальная «восьмерка» над центром */
+@keyframes orbitFigureEight {
+  0%, 100% {
+    transform: translate(0, 0) scale(0.9);
+    opacity: 0.25;
+  }
+  25% {
+    transform: translate(-30px, -16px) scale(1.2);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate(0, -8px) scale(0.85);
+    opacity: 0.45;
+  }
+  75% {
+    transform: translate(30px, -20px) scale(1.15);
+    opacity: 0.9;
+  }
+}
+
+/* Внешний отступ панели от краев экрана */
+.nav-wrap {
+  position: relative;
+  z-index: 10;
+  margin-top: auto; /* Прижимает панель к низу, пока нет верхнего контента */
+  padding: 0 22px 30px;
+}
+
+/* Сама стеклянная капсула 
+.nav-bar {
+  position: relative;
+  height: 76px;
+  border-radius: 38px;
+  background: rgba(34, 41, 92, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(195, 206, 255, 0.01);
+  box-shadow:
+    0 16px 38px rgba(7, 9, 28, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: grid;
+  grid-template-columns: 1fr 104px 1fr;
+  */
+
+  /* Левая вкладка | 104px под солнце | Правая вкладка */
+  
+  /*
+  align-items: center;
+  padding: 0 14px;
+}
+*/
+
+/* Контейнер панели с сеткой для кнопок */
+.nav-bar {
+  position: relative;
+  height: 76px;
+  display: grid;
+  grid-template-columns: 1fr 104px 1fr;
+  align-items: center;
+  padding: 0 14px;
+}
+
+/* Векторный фон с плавной выемкой и тонкой обводкой по всему контуру */
+.nav-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 16px rgba(176, 190, 255, 0.22));
+}
+
+/* Боковые кнопки */
+.nav-btn {
+  position: relative;
+  z-index: 2;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: rgba(208, 217, 255, 0.52);
+  transition: color 0.3s ease, transform 0.25s ease;
+}
+
+.nav-btn svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.nav-btn span {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.nav-btn:hover {
+  color: rgba(245, 247, 255, 0.88);
+}
+
+/* Активное состояние боковой вкладки */
+.nav-btn.active {
+  color: #ffe7b8;
+}
+
+.nav-btn.active svg {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 8px rgba(255, 218, 145, 0.55));
+}
+
+/* Заготовка центрального слота 
+.sun-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+} */
+
+/* Центральная кнопка — теплая луна */
+.moon-btn {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  /* Мягкий лунный градиент: от теплого жемчужно-кремового к медово-золотистому краю */
+  background: radial-gradient(
+    circle at 34% 30%,
+    #fffdf5 0%,
+    #ffe9b8 48%,
+    #e8b468 88%,
+    #c98e49 100%
+  );
+  /* Легкие тени и нежное лунное сияние */
+  box-shadow:
+    0 0 26px rgba(255, 224, 158, 0.45),
+    0 10px 24px rgba(18, 22, 56, 0.55),
+    inset -6px -6px 14px rgba(168, 108, 46, 0.35),
+    inset 3px 3px 8px rgba(255, 255, 255, 0.9);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+
+/* Внешний дымчатый лунный ореол */
+.moon-btn::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 179, 0.28) 40%,
+    transparent 72%
+  );
+  pointer-events: none;
+  animation: moonBreathe 5s ease-in-out infinite;
+}
+
+/* Деликатные лунные тени на поверхности (рельеф) */
+.moon-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-image:
+    radial-gradient(circle at 62% 36%, rgba(196, 138, 72, 0.16) 0%, transparent 18%),
+    radial-gradient(circle at 42% 64%, rgba(196, 138, 72, 0.14) 0%, transparent 22%),
+    radial-gradient(circle at 68% 66%, rgba(196, 138, 72, 0.12) 0%, transparent 14%);
+  pointer-events: none;
+}
+
+.moon-btn:hover {
+  transform: translateX(-50%) translateY(-3px) scale(1.04);
+  box-shadow:
+    0 0 34px rgba(255, 230, 170, 0.65),
+    0 12px 28px rgba(18, 22, 56, 0.6),
+    inset -6px -6px 14px rgba(168, 108, 46, 0.3),
+    inset 3px 3px 10px #ffffff;
+}
+
+.moon-btn:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+.moon-btn.active {
+  transform: translateX(-50%) translateY(-4px) scale(1.06);
+  box-shadow:
+    0 0 40px rgba(255, 234, 180, 0.78),
+    0 14px 30px rgba(18, 22, 56, 0.65),
+    inset -6px -6px 14px rgba(168, 108, 46, 0.28),
+    inset 3px 3px 10px #ffffff;
+}
+
+@keyframes moonBreathe {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* Центральный текст экрана */
+.screen-content {
+  position: relative;
+  z-index: 5;
+  margin: auto 32px;
+  text-align: center;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.screen-title {
+  font-size: 26px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  letter-spacing: 0.3px;
+  color: rgba(255, 233, 184, 0.75);
+}
+
+.screen-subtitle {
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(208, 217, 255, 0.52);
+}
+
+
+
+

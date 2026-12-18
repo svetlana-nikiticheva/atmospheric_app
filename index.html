@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Атмосферное приложение</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-frame">
+    <!-- Фон и контент -->
+
+    <div class="stars"></div>
+    <div class="sun-atmosphere" id="atmosphere"></div>
+    <div class="fireflies">
+      <span class="firefly"></span>
+      <span class="firefly"></span>
+      <span class="firefly"></span>
+      <span class="firefly"></span>
+      <span class="firefly"></span>
+      <span class="firefly"></span>
+      <span class="firefly"></span>
+    </div>
+
+        <!-- Центральная область контента -->
+    <main class="screen-content" id="screenContent">
+      <h1 class="screen-title" id="screenTitle">Сегодня</h1>
+      <p class="screen-subtitle" id="screenSubtitle">Спокойный фокус дня на фоне вечернего индиго</p>
+    </main>
+
+
+    <!-- Нижняя панель навигации -->
+    <div class="nav-wrap">
+      <nav class="nav-bar" aria-label="Навигация">
+
+         <!-- Векторная форма панели с плавными радиусами выемки -->
+        <svg class="nav-bg" viewBox="0 0 346 76" fill="none">
+            <!-- Варианты оттенков панели:
+               #22295c — глубокий индиго
+               #2d3573 — мягкий сапфировый индиго
+               #363f85 — приглушенный васильково-ночной
+               #3f4896 — светлый лавандово-индиговый
+          -->
+          <path 
+            d="M38,1 H100 C118,1 124,8 131,22 C139,38 153,49 173,49 C193,49 207,38 215,22 C222,8 228,1 246,1 H308 C328.5,1 345,17.5 345,38 C345,58.5 328.5,75 308,75 H38 C17.5,75 1,58.5 1,38 C1,17.5 17.5,1 38,1 Z" 
+            fill="#2d3573" 
+            fill-opacity="0.88"
+          />
+        </svg>
+        
+        <!-- Левая вкладка -->
+        <button class="nav-btn" data-tab="resources" type="button">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3l1.8 4.8L18.6 9.6l-4.8 1.8L12 16.2l-1.8-4.8L5.4 9.6l4.8-1.8L12 3z"/>
+          </svg>
+          <span>Ресурсы</span>
+        </button>
+
+        <!-- Пустой разделитель для выемки -->
+        <div class="nav-spacer"></div>
+
+        <!-- Правая вкладка -->
+        <button class="nav-btn" data-tab="map" type="button">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 17l5-5 4 4 6-7 3 3"/>
+            <circle cx="18" cy="6" r="2"/>
+          </svg>
+          <span>Карта</span>
+        </button>
+
+      </nav>
+
+      <!-- Слот под центральное солнце или луну -->
+        <div class="sun-slot" id="sunSlot">
+          <button class="moon-btn active" data-tab="today" type="button" aria-label="Сегодня"></button>
+        </div>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+ 
